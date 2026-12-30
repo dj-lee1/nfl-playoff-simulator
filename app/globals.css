@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #f4f1ea;
+  --paper-2: #e8e2d6;
+  --card: #fffdf8;
+  --ink: #161513;
+  --muted: #5c574e;
+  --line: #d5cfc2;
+  --line-strong: #161513;
+  --host: #0d5c38;
+  --road: #8d3d12;
+  --focus: #0b57d0;
+  --banner: #161513;
+  --banner-ink: #f4f1ea;
+}
+
+.dark {
+  --paper: #121410;
+  --paper-2: #1b1e19;
+  --card: #1a1d18;
+  --ink: #f3efe6;
+  --muted: #b7b1a4;
+  --line: #34382f;
+  --line-strong: #f3efe6;
+  --host: #7dcea0;
+  --road: #e0a070;
+  --focus: #8cb4ff;
+  --banner: #f3efe6;
+  --banner-ink: #161513;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "Source Sans 3", sans-serif;
+}
+
+::selection {
+  background: #161513;
+  color: #f4f1ea;
+}
+
+.dark ::selection {
+  background: #f3efe6;
+  color: #161513;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: var(--font-display), Oswald, sans-serif;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.btn-primary {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.btn-secondary:hover,
+.btn-ghost:hover {
+  background: var(--paper-2);
+}
+
+.btn-ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+}
+
+.segmented {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.segmented button {
+  min-height: 40px;
+  border-right: 1px solid var(--line);
+  padding: 0 14px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.segmented button:last-child {
+  border-right: 0;
+}
+
+.segmented button:hover {
+  background: var(--paper-2);
+}
+
+.segmented button.is-active,
+.segmented button[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.reseed-shift {
+  animation: reseed-shift 420ms ease;
+}
+
+@keyframes reseed-shift {
+  from {
+    transform: translateY(6px);
+    opacity: 0.35;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reseed-shift {
+    animation: none;
+  }
+}
